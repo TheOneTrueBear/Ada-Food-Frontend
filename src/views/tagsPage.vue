@@ -2,7 +2,7 @@
   <div id="tag" class="meal-images">
     <div>
       <RouterLink to="/BreakfastOptions">
-        <img :src="breakfast" alt="Breakfast">
+        <img :src="breakfast" alt="Breakfast" @click="ItemTag.tag = 'Breakfast'">
       </RouterLink>
     </div>
     <div>
@@ -28,6 +28,7 @@ import breakfast from '../img/breakfast.png'
 import lunch from '../img/lunch.png'
 import dinner from '../img/dinner.png'
 import dessert from '../img/dessert.png'
+import ItemTag from '.ItemTag.vue'
 import { RouterLink } from 'vue-router'
 </script>
 

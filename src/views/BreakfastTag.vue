@@ -11,6 +11,11 @@ onMounted();{
     GetRecipes()
 }
 
+function FilterByName(name){
+                recipes.value = allRecipes.value.filter(r => r.name.includes(name))
+                console.table(recipes.value)
+            }
+
 async function GetRecipes(){
                 try{
                     const response = await api.get(tagApi, {
@@ -69,10 +74,6 @@ import api from '../services/api'
 <script>
     export default{
         methods:{
-            filterByName(name){
-                this.recipes = this.allRecipes.filter(r => r.name.includes(name))
-                console.table(this.recipes)
-            },
             SortByTitle(){
                 console.log(this.name)
                 this.recipes = this.allRecipes.filter(recipe => recipe.name.includes(this.name))

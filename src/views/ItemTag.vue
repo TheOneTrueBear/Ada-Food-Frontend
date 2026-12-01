@@ -2,7 +2,7 @@
 
     <div>
         <form>
-            <input type="text" @input="FilterByName(name = $event.target.value)" 
+            <input type="text" @input="name.value = input, FilterByName(name)" 
              name="Recipe Name" placeholder="Search recipe">
             <label for="Recipe Name"></label>
         </form>
@@ -37,13 +37,11 @@ import api from '../services/api'
 import {ref, onMounted} from 'vue'
 //import director from './director.vue'
 
-const props = defineProps({
-    tag: String
-})
 const allRecipes = ref([])
 const recipes = ref([])
 const name = ref('')
 const itemPicture = 'https://ik.imagekit.io/realisursi/pancake.png'
+const tag = ref('')
 
 onMounted(() => {
     GetRecipes()
@@ -56,7 +54,7 @@ function FilterByName(name){
 
 async function GetRecipes(){
     try{
-        const response = await api.get(`/Recipe?tag=${props.tag}`, {
+        const response = await api.get(tag, {
             headers: {
                 'Content-Type': 'application/json'
                     }

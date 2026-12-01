@@ -7,8 +7,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {path: '/', components: {default: TagsPage}},
-    {path: '/BreakfastOptions', component: ItemTag, props: {tag: 'Breakfast'}},
-    {path: '/LunchOptions', component: ItemTag, props: {tag: 'Lunch'}},
+    {path: '/TagOptions', component: ItemTag},
     {path: '/login', component: LoginPage}
 
   ],

@@ -1,5 +1,5 @@
 <script setup>
-import Banner from './views/Banner.vue'
+import Banner from './components/Banner.vue'
 import { RouterView } from 'vue-router'
 </script>
 
