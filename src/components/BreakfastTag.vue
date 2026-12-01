@@ -1,3 +1,32 @@
+<script setup>
+import { ref } from 'vue';
+
+const allRecipes = ref([]) 
+const recipes = ref([])
+const name = ref('')
+const tagApi = ref('/Recipe?tag=Breakfast')
+
+
+onMounted();{
+    GetRecipes()
+}
+
+async function GetRecipes(){
+                try{
+                    const response = await api.get(tagApi, {
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    allRecipes.value = response.data
+                    recipes.value = allRecipes.value
+                }
+                catch (ex){
+                    alert(ex.message)
+                }
+            }
+</script>
+
 <template>
     <div id="searchbar">
         <form>
@@ -39,28 +68,7 @@ import api from '../services/api'
 
 <script>
     export default{
-        data(){
-            return {
-                allRecipes: [],
-                recipes: [],
-                name: ''
-            }
-        },
         methods:{
-            async GetRecipes(){
-                try{
-                    const response = await api.get('/Recipe?tag=Breakfast', {
-                        headers: {
-                            'Content-Type': 'application/json'
-                        }
-                    })
-                    this.allRecipes = response.data
-                    this.recipes = this.allRecipes
-                }
-                catch (ex){
-                    alert(ex.message)
-                }
-            },
             filterByName(name){
                 this.recipes = this.allRecipes.filter(r => r.name.includes(name))
                 console.table(this.recipes)
@@ -71,9 +79,6 @@ import api from '../services/api'
             }
 
         },
-        created: function(){
-            this.GetRecipes()
-        }
         
     }
 </script>

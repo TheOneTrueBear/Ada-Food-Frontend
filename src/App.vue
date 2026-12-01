@@ -9,3 +9,14 @@ import { RouterView } from 'vue-router'
   <RouterView name="director" />
   <RouterView name="default" />
 </template>
+
+<style>
+@font-face{
+    font-family: Matcha;
+    src: url('/Matcha Mint.ttf');
+}
+
+body{
+    background-color: #ffe2e2;
+}
+</style>

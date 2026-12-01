@@ -9,3 +9,14 @@ import banner from '../img/Food-Banner.png'
     </RouterLink>
   </div>
 </template>
+
+<style>
+#banner .banner{
+    display: block;
+    margin: auto;
+    max-width: 1100px;
+    width: 80%;
+    border-radius: 15px;
+    margin-top: 0px;
+}
+</style>

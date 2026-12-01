@@ -30,3 +30,32 @@ import dinner from '../img/dinner.png'
 import dessert from '../img/dessert.png'
 import { RouterLink } from 'vue-router'
 </script>
+
+<style>
+#tag{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 5rem;
+}
+
+#tag div{
+    margin: 10px;
+    display: block;
+    margin: auto;
+}
+
+#tag img{
+    padding-top: 20px;
+    width: 80%;
+    display: block;
+    margin: auto;
+    border-radius: 15px;
+}
+
+#tag img:hover{
+    width: 90%;
+    transform: scale(1.1);
+    transition: 0.5s;
+}
+
+</style>
