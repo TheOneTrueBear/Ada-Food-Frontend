@@ -5,7 +5,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import LoginForm from '../views/LoginForm.vue'
+import LoginForm from '../components/LoginForm.vue'
 
 const user = ref({
     username : '',
